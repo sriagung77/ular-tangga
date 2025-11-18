@@ -1,0 +1,2419 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ular Tangga Entrepreneur - Game Pembelajaran PKK</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 25%, #ffd23f 50%, #06ffa5 75%, #4ecdc4 100%);
+            color: #2c3e50;
+            overflow-x: hidden;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Animated Background Elements */
+        .business-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.1;
+            animation: floatBusiness 25s infinite linear;
+        }
+
+        .floating-icon:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .floating-icon:nth-child(2) { top: 30%; right: 10%; animation-delay: -5s; }
+        .floating-icon:nth-child(3) { bottom: 40%; left: 15%; animation-delay: -10s; }
+        .floating-icon:nth-child(4) { bottom: 20%; right: 20%; animation-delay: -15s; }
+        .floating-icon:nth-child(5) { top: 60%; left: 50%; animation-delay: -8s; }
+        .floating-icon:nth-child(6) { top: 15%; right: 30%; animation-delay: -12s; }
+
+        @keyframes floatBusiness {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.1; }
+            25% { transform: translateY(-40px) rotate(90deg); opacity: 0.2; }
+            50% { transform: translateY(-80px) rotate(180deg); opacity: 0.1; }
+            75% { transform: translateY(-40px) rotate(270deg); opacity: 0.2; }
+            100% { transform: translateY(0) rotate(360deg); opacity: 0.1; }
+        }
+
+        /* Header with Enhanced Animations */
+        .header {
+            background: linear-gradient(145deg, #2c3e50, #34495e);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid #f39c12;
+            position: relative;
+            z-index: 10;
+            animation: slideDownBounce 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideDownBounce {
+            0% { transform: translateY(-100%) scale(0.8); opacity: 0; }
+            60% { transform: translateY(10px) scale(1.05); opacity: 0.8; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .game-logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #ffffff;
+        }
+
+        .entrepreneur-avatar {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            border: 4px solid #ffffff;
+            animation: bounceRotate 3s infinite;
+            box-shadow: 0 0 20px rgba(231, 76, 60, 0.6);
+            position: relative;
+        }
+
+        .entrepreneur-avatar::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd23f);
+            z-index: -1;
+            animation: rotateBorder 4s linear infinite;
+        }
+
+        @keyframes bounceRotate {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(5deg); }
+            50% { transform: translateY(-15px) rotate(0deg); }
+            75% { transform: translateY(-5px) rotate(-5deg); }
+        }
+
+        @keyframes rotateBorder {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .game-info h1 {
+            margin: 0;
+            font-size: 28px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            animation: textGlow 2s ease-in-out infinite alternate;
+            background: linear-gradient(45deg, #ffd23f, #06ffa5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes textGlow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 210, 63, 0.8)); }
+            to { filter: drop-shadow(0 0 25px rgba(6, 255, 165, 0.8)); }
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-card {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            padding: 15px 20px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            min-width: 90px;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            animation: zoomInBounce 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.15) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.6);
+            filter: brightness(1.2);
+        }
+
+        .stat-card:hover::before {
+            left: 100%;
+        }
+
+        .timer-card {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 20px rgba(231, 76, 60, 0.4);
+            }
+            50% { 
+                transform: scale(1.08); 
+                box-shadow: 0 0 35px rgba(231, 76, 60, 0.8);
+            }
+        }
+
+        @keyframes zoomInBounce {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            60% { transform: scale(1.2) rotate(-10deg); opacity: 0.8; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        /* Start Screen */
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 25%, #ffd23f 50%, #06ffa5 75%, #4ecdc4 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            animation: fadeInScale 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.3) rotate(10deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .start-title {
+            font-size: 56px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.7);
+            animation: bounceInRotate 2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: linear-gradient(45deg, #ff6b35, #ffd23f, #06ffa5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes bounceInRotate {
+            0% { transform: scale(0.1) rotate(-180deg); opacity: 0; }
+            50% { transform: scale(1.2) rotate(10deg); opacity: 0.8; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .level-selector {
+            display: flex;
+            gap: 25px;
+            margin: 40px 0;
+            animation: slideUpStagger 1.5s ease-out 0.5s both;
+        }
+
+        @keyframes slideUpStagger {
+            0% { transform: translateY(100px) scale(0.8); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .level-btn {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            border: none;
+            padding: 25px 35px;
+            border-radius: 25px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: zoomInBounce 1s ease-out;
+        }
+
+        .level-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .level-btn:hover {
+            transform: translateY(-10px) scale(1.1) rotate(3deg);
+            box-shadow: 0 20px 50px rgba(46, 204, 113, 0.6);
+            filter: brightness(1.2) saturate(1.3);
+        }
+
+        .level-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .level-btn.medium {
+            background: linear-gradient(145deg, #f39c12, #e67e22);
+            animation-delay: 0.2s;
+        }
+
+        .level-btn.medium:hover {
+            box-shadow: 0 20px 50px rgba(243, 156, 18, 0.6);
+        }
+
+        .level-btn.hard {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            animation-delay: 0.4s;
+        }
+
+        .level-btn.hard:hover {
+            box-shadow: 0 20px 50px rgba(231, 76, 60, 0.6);
+        }
+
+        .start-btn {
+            background: linear-gradient(145deg, #9b59b6, #8e44ad);
+            border: none;
+            padding: 25px 50px;
+            border-radius: 30px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            animation: slideUpStagger 1.5s ease-out 1s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::after {
+            content: '🎲';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-8px) scale(1.15);
+            box-shadow: 0 25px 60px rgba(155, 89, 182, 0.6);
+            filter: brightness(1.3);
+        }
+
+        .start-btn:hover::after {
+            transform: translateY(-50%) rotate(360deg) scale(1.3);
+        }
+
+        /* Game Board */
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-width: 600px;
+            margin: 25px auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 25px;
+            border: 5px solid #f39c12;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideInUp 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-board::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(243, 156, 18, 0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @keyframes slideInUp {
+            0% { transform: translateY(100px) scale(0.8); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .board-cell {
+            aspect-ratio: 1;
+            background: linear-gradient(145deg, #ecf0f1, #bdc3c7);
+            border: 3px solid #95a5a6;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: cellAppear 0.8s ease-out;
+            animation-fill-mode: both;
+            min-height: 80px;
+        }
+
+        @keyframes cellAppear {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .board-cell:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        .board-cell.ladder {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .board-cell.snake {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            color: white;
+            border-color: #c0392b;
+        }
+
+        .board-cell.finish {
+            background: linear-gradient(145deg, #f1c40f, #f39c12);
+            color: white;
+            border-color: #f39c12;
+            animation: finishGlow 2s infinite;
+        }
+
+        @keyframes finishGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(241, 196, 15, 0.6); }
+            50% { box-shadow: 0 0 40px rgba(241, 196, 15, 1); }
+        }
+
+        .board-cell.question {
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            color: white;
+            border-color: #2980b9;
+            animation: questionPulse 2s infinite;
+        }
+
+        @keyframes questionPulse {
+            0%, 100% { box-shadow: 0 0 15px rgba(52, 152, 219, 0.5); }
+            50% { box-shadow: 0 0 30px rgba(52, 152, 219, 0.8); }
+        }
+
+        .player-piece {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            z-index: 10;
+            animation: playerBounce 2s infinite;
+        }
+
+        @keyframes playerBounce {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* Dice Area */
+        .dice-area {
+            text-align: center;
+            margin: 25px 0;
+            animation: slideInRight 1s ease-out 0.5s both;
+        }
+
+        @keyframes slideInRight {
+            0% { transform: translateX(100px) scale(0.8); opacity: 0; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        .dice {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #ffffff, #ecf0f1);
+            border: 4px solid #34495e;
+            border-radius: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin: 0 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: diceFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes diceFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .dice:hover {
+            transform: scale(1.2) rotate(10deg);
+            box-shadow: 0 20px 50px rgba(52, 152, 219, 0.6);
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .dice.rolling {
+            animation: diceRoll 1s ease-in-out;
+        }
+
+        @keyframes diceRoll {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.2); }
+            50% { transform: rotate(180deg) scale(1.4); }
+            75% { transform: rotate(270deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        .roll-btn {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            border: none;
+            padding: 20px 40px;
+            border-radius: 25px;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 20px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 4px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roll-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .roll-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.6);
+        }
+
+        .roll-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .roll-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Question Modal */
+        .question-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .question-content {
+            background: linear-gradient(145deg, #ffffff, #ecf0f1);
+            padding: 40px;
+            border-radius: 25px;
+            border: 5px solid #f39c12;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            animation: modalBounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes modalBounceIn {
+            0% { transform: scale(0.3) rotate(10deg); opacity: 0; }
+            60% { transform: scale(1.1) rotate(-2deg); opacity: 0.8; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .question-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(243, 156, 18, 0.2), transparent);
+            animation: questionShine 3s infinite;
+        }
+
+        @keyframes questionShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .question-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        .question-text {
+            font-size: 20px;
+            color: #34495e;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            position: relative;
+            z-index: 2;
+        }
+
+        .question-answers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .answer-btn {
+            background: linear-gradient(145deg, #ecf0f1, #bdc3c7);
+            border: 3px solid #95a5a6;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            animation: answerSlideIn 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        @keyframes answerSlideIn {
+            0% { transform: translateX(-50px) scale(0.8); opacity: 0; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        .answer-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(52, 152, 219, 0.3) 0%, transparent 70%);
+            transition: all 0.5s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .answer-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: linear-gradient(145deg, #3498db, #2980b9);
+            color: white;
+            border-color: #2980b9;
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.5);
+        }
+
+        .answer-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .answer-btn.correct {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            color: white;
+            border-color: #27ae60;
+            animation: correctPulse 1s ease-out;
+        }
+
+        .answer-btn.incorrect {
+            background: linear-gradient(145deg, #e74c3c, #c0392b);
+            color: white;
+            border-color: #c0392b;
+            animation: incorrectShake 0.8s ease-out;
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 rgba(46, 204, 113, 0.7); }
+            50% { transform: scale(1.1); box-shadow: 0 0 50px rgba(46, 204, 113, 0.9); }
+            100% { transform: scale(1.05); box-shadow: 0 0 30px rgba(46, 204, 113, 0.6); }
+        }
+
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+            20%, 40%, 60%, 80% { transform: translateX(10px); }
+        }
+
+        /* Entrepreneur Character */
+        .entrepreneur-character {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 140px;
+            height: 170px;
+            background: linear-gradient(145deg, #9b59b6, #8e44ad);
+            border-radius: 25px;
+            border: 5px solid #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 100;
+            animation: slideInRightBounce 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 15px 40px rgba(155, 89, 182, 0.4);
+        }
+
+        @keyframes slideInRightBounce {
+            0% { transform: translateX(200px) rotate(180deg) scale(0.5); opacity: 0; }
+            60% { transform: translateX(-20px) rotate(-10deg) scale(1.1); opacity: 0.8; }
+            100% { transform: translateX(0) rotate(0deg) scale(1); opacity: 1; }
+        }
+
+        .entrepreneur-character:hover {
+            transform: scale(1.15) rotate(5deg) translateY(-10px);
+            box-shadow: 0 25px 60px rgba(155, 89, 182, 0.6);
+            filter: brightness(1.2);
+        }
+
+        .entrepreneur-face {
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: entrepreneurWink 4s infinite;
+        }
+
+        @keyframes entrepreneurWink {
+            0%, 85%, 100% { transform: scale(1) rotate(0deg); }
+            90% { transform: scale(1.3) rotate(10deg); }
+            95% { transform: scale(1.1) rotate(-5deg); }
+        }
+
+        .entrepreneur-text {
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .tip-bubble {
+            position: absolute;
+            bottom: 180px;
+            right: 0;
+            background: linear-gradient(145deg, #2c3e50, #34495e);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 300px;
+            font-size: 16px;
+            border: 4px solid #9b59b6;
+            animation: bubbleInBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: none;
+            box-shadow: 0 15px 40px rgba(44, 62, 80, 0.4);
+        }
+
+        .tip-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            right: 30px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 15px solid #2c3e50;
+        }
+
+        @keyframes bubbleInBounce {
+            0% { transform: scale(0) translateY(30px) rotate(-10deg); opacity: 0; }
+            60% { transform: scale(1.1) translateY(-10px) rotate(2deg); opacity: 0.9; }
+            100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+        }
+
+        /* Scoreboard */
+        .scoreboard {
+            background: linear-gradient(145deg, #2c3e50, #34495e);
+            border-radius: 25px;
+            padding: 25px;
+            margin: 25px 0;
+            color: white;
+            border: 5px solid #f39c12;
+            animation: slideInLeft 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slideInLeft {
+            0% { transform: translateX(-100px) scale(0.8); opacity: 0; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        .scoreboard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(243, 156, 18, 0.2), transparent);
+            animation: scoreboardShine 4s infinite;
+        }
+
+        @keyframes scoreboardShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .score-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: scoreItemBounce 1s ease-out;
+        }
+
+        @keyframes scoreItemBounce {
+            0% { transform: translateY(30px) scale(0.8); opacity: 0; }
+            60% { transform: translateY(-10px) scale(1.1); opacity: 0.8; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .score-value {
+            font-size: 42px;
+            font-weight: bold;
+            color: #f39c12;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            animation: countUpGlow 1s ease-out;
+        }
+
+        @keyframes countUpGlow {
+            0% { transform: scale(0) rotate(180deg); opacity: 0; }
+            50% { transform: scale(1.3) rotate(-10deg); opacity: 0.7; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .score-label {
+            font-size: 16px;
+            margin-top: 8px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 0.9; }
+        }
+
+        /* Game Over Screen */
+        .game-over-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 25%, #ffd23f 50%, #06ffa5 75%, #4ecdc4 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            animation: fadeInScale 1.5s ease-out;
+        }
+
+        .final-score {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 30px;
+            border: 5px solid #f39c12;
+            margin: 25px;
+            animation: bounceInRotate 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .restart-btn {
+            background: linear-gradient(145deg, #2ecc71, #27ae60);
+            border: none;
+            padding: 25px 50px;
+            border-radius: 30px;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 15px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 4px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 20px 50px rgba(46, 204, 113, 0.6);
+        }
+
+        /* Toast Messages */
+        .toast {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 20px 30px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+            z-index: 1001;
+            animation: slideInRightGlow 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            font-size: 16px;
+        }
+
+        @keyframes slideInRightGlow {
+            0% { transform: translateX(400px) scale(0.8); opacity: 0; }
+            100% { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        .toast.success { 
+            background: linear-gradient(145deg, #2ecc71, #27ae60); 
+            box-shadow: 0 10px 30px rgba(46, 204, 113, 0.4);
+        }
+        .toast.error { 
+            background: linear-gradient(145deg, #e74c3c, #c0392b); 
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+        }
+        .toast.info { 
+            background: linear-gradient(145deg, #3498db, #2980b9); 
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Particle Effects */
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particleFlyGlow 3s ease-out forwards;
+        }
+
+        @keyframes particleFlyGlow {
+            0% { 
+                transform: scale(1); 
+                opacity: 1; 
+                box-shadow: 0 0 10px currentColor;
+            }
+            100% { 
+                transform: scale(0) translate(var(--dx), var(--dy)) rotate(720deg); 
+                opacity: 0; 
+                box-shadow: 0 0 30px currentColor;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content { padding: 15px; }
+            .game-board { max-width: 95%; padding: 15px; }
+            .board-cell { font-size: 12px; }
+            .level-selector { flex-direction: column; align-items: center; }
+            .entrepreneur-character { width: 100px; height: 120px; }
+            .entrepreneur-face { font-size: 35px; }
+            .start-title { font-size: 42px; }
+            .game-stats { flex-wrap: wrap; gap: 10px; }
+            .question-content { padding: 25px; }
+            .question-answers { grid-template-columns: 1fr; }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="game-container"><!-- Animated Business Background -->
+   <div class="business-bg">
+    <div class="floating-icon">
+     💼
+    </div>
+    <div class="floating-icon">
+     💰
+    </div>
+    <div class="floating-icon">
+     📊
+    </div>
+    <div class="floating-icon">
+     🚀
+    </div>
+    <div class="floating-icon">
+     💡
+    </div>
+    <div class="floating-icon">
+     📈
+    </div>
+   </div><!-- Start Screen -->
+   <div class="start-screen" id="startScreen">
+    <div class="start-title">
+     🐍 Ular Tangga Entrepreneur
+    </div>
+    <div style="color: white; font-size: 22px; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);" id="teacherName">
+     Guru: SRIAGUNG.GB
+    </div>
+    <div style="color: white; font-size: 20px; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);" id="schoolName">
+     SMK N 8 PURWOREJO
+    </div>
+    <div style="color: white; font-size: 18px; margin-bottom: 35px; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);" id="subjectName">
+     Produk Kreatif dan Kewirausahaan - Kelas XI
+    </div>
+    <div style="color: white; font-size: 20px; margin-bottom: 25px; text-shadow: 2px 2px 4px rgba(0,0,0,0.7);">
+     🎯 Pilih Level Entrepreneur:
+    </div>
+    <div class="level-selector"><button class="level-btn" onclick="selectLevel('easy')"> 🟢 PEMULA<br><small>Dasar Wirausaha</small> </button> <button class="level-btn medium" onclick="selectLevel('medium')"> 🟡 BISNIS<br><small>Strategi Usaha</small> </button> <button class="level-btn hard" onclick="selectLevel('hard')"> 🔴 EXPERT<br><small>Master Entrepreneur</small> </button>
+    </div><input type="text" id="playerName" placeholder="Masukkan nama entrepreneur Anda" style="padding: 20px; border-radius: 20px; border: 4px solid #f39c12; margin: 25px; font-size: 18px; text-align: center; width: 350px; font-weight: bold; background: rgba(255,255,255,0.9);"> <button class="start-btn" onclick="startGame()">Mulai Berbisnis!</button>
+   </div><!-- Game Over Screen -->
+   <div class="game-over-screen" id="gameOverScreen" style="display: none;">
+    <div class="final-score">
+     <h2 style="color: #2c3e50; margin-bottom: 25px;">🏆 Selamat Entrepreneur!</h2>
+     <div id="finalScoreDisplay"></div>
+     <div id="performanceMessage" style="margin: 25px 0; font-size: 20px; color: #7f8c8d;"></div>
+    </div><button class="restart-btn" onclick="restartGame()">🔄 Main Lagi</button> <button class="restart-btn" onclick="showLeaderboard()" style="background: linear-gradient(145deg, #9b59b6, #8e44ad);"> 📊 Hall of Fame </button>
+   </div><!-- Header -->
+   <header class="header">
+    <div class="game-logo">
+     <div class="entrepreneur-avatar">
+      💼
+     </div>
+     <div class="game-info">
+      <h1 id="gameTitle">Ular Tangga Entrepreneur</h1>
+      <div style="font-size: 14px; opacity: 0.9;" id="className">
+       Kelas XI
+      </div>
+     </div>
+    </div>
+    <div class="game-stats">
+     <div class="stat-card">
+      <div>
+       Posisi
+      </div>
+      <div id="currentPosition">
+       1
+      </div>
+     </div>
+     <div class="stat-card">
+      <div>
+       Skor
+      </div>
+      <div id="currentScore">
+       0
+      </div>
+     </div>
+     <div class="stat-card timer-card">
+      <div>
+       Waktu
+      </div>
+      <div id="timeDisplay">
+       0s
+      </div>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main class="main-content"><!-- Game Board -->
+    <div class="game-board" id="gameBoard" style="display: none;"></div><!-- Dice Area -->
+    <div class="dice-area" id="diceArea" style="display: none;">
+     <div class="dice" id="dice">
+      🎲
+     </div><br><button class="roll-btn" id="rollBtn" onclick="rollDice()">Lempar Dadu!</button>
+    </div><!-- Scoreboard -->
+    <div class="scoreboard" id="scoreboard" style="display: none;">
+     <h3 style="text-align: center; margin-bottom: 25px; color: #f39c12; font-size: 24px;">📊 Dashboard Entrepreneur</h3>
+     <div class="score-display">
+      <div class="score-item">
+       <div class="score-value" id="totalScore">
+        0
+       </div>
+       <div class="score-label">
+        Total Skor
+       </div>
+      </div>
+      <div class="score-item">
+       <div class="score-value" id="correctAnswers">
+        0
+       </div>
+       <div class="score-label">
+        Jawaban Benar
+       </div>
+      </div>
+      <div class="score-item">
+       <div class="score-value" id="businessLevel">
+        Pemula
+       </div>
+       <div class="score-label">
+        Level Bisnis
+       </div>
+      </div>
+     </div>
+    </div><!-- Leaderboard -->
+    <div class="leaderboard" id="leaderboard" style="display: none; background: rgba(255, 255, 255, 0.95); border-radius: 25px; padding: 25px; margin: 25px 0; border: 5px solid #9b59b6; animation: slideInUp 1s ease-out;">
+     <h3 style="text-align: center; margin-bottom: 25px; color: #9b59b6; font-size: 24px;">🏆 Hall of Fame Entrepreneur</h3>
+     <div id="leaderboardList">
+      <p style="text-align: center; color: #7f8c8d;">Belum ada master entrepreneur</p>
+     </div>
+    </div>
+   </main><!-- Question Modal -->
+   <div class="question-modal" id="questionModal" style="display: none;">
+    <div class="question-content">
+     <div class="question-title" id="questionTitle">
+      Tantangan Entrepreneur!
+     </div>
+     <div class="question-text" id="questionText"></div>
+     <div class="question-answers" id="questionAnswers"></div>
+    </div>
+   </div><!-- Entrepreneur Character -->
+   <div class="entrepreneur-character" onclick="showTip()">
+    <div class="entrepreneur-face">
+     👨‍💼
+    </div>
+    <div class="entrepreneur-text">
+     Pak Bisnis<br>
+     Expert
+    </div>
+    <div class="tip-bubble" id="tipBubble"></div>
+   </div>
+  </div>
+  <script>
+        // Configuration for Element SDK
+        const defaultConfig = {
+            teacher_name: "SRIAGUNG.GB",
+            school_name: "SMK N 8 PURWOREJO",
+            subject_name: "Produk Kreatif dan Kewirausahaan",
+            class_name: "XI",
+            primary_color: "#ff6b35",
+            secondary_color: "#f7931e",
+            accent_color: "#f39c12",
+            text_color: "#2c3e50",
+            surface_color: "#ffffff"
+        };
+
+        // Game State
+        let gameState = {
+            playerName: '',
+            currentLevel: 'easy',
+            playerPosition: 1,
+            score: 0,
+            correctAnswers: 0,
+            totalQuestions: 0,
+            startTime: null,
+            timer: null,
+            isGameActive: false,
+            diceValue: 1,
+            isRolling: false,
+            boardSize: 20,
+            waitingForQuestion: false
+        };
+
+        // Board Configuration - Snakes and Ladders (20 squares)
+        const boardConfig = {
+            ladders: {
+                3: 8, 6: 12, 9: 15, 13: 18
+            },
+            snakes: {
+                19: 14, 17: 11, 16: 7, 14: 4
+            }
+        };
+
+        // Questions Database - Entrepreneurship & Creative Products
+        const questionsDB = {
+            easy: [
+                {
+                    question: "Apa yang dimaksud dengan wirausaha?",
+                    answers: [
+                        "Orang yang bekerja di kantor",
+                        "Orang yang berani mengambil risiko untuk menciptakan usaha baru",
+                        "Orang yang hanya bekerja untuk orang lain",
+                        "Orang yang tidak suka bekerja"
+                    ],
+                    correct: 1,
+                    tip: "Wirausaha adalah jiwa berani yang menciptakan peluang dari ketidakpastian!"
+                },
+                {
+                    question: "Karakteristik utama seorang entrepreneur adalah?",
+                    answers: [
+                        "Takut mengambil risiko",
+                        "Kreatif, inovatif, dan berani mengambil risiko",
+                        "Selalu menunggu perintah",
+                        "Tidak suka perubahan"
+                    ],
+                    correct: 1,
+                    tip: "Entrepreneur sejati selalu berpikir out of the box dan berani berinovasi!"
+                },
+                {
+                    question: "Apa yang dimaksud dengan peluang usaha?",
+                    answers: [
+                        "Kesempatan untuk tidur siang",
+                        "Kesempatan atau celah bisnis yang bisa dimanfaatkan untuk keuntungan",
+                        "Waktu untuk bermain game",
+                        "Kesempatan untuk berlibur"
+                    ],
+                    correct: 1,
+                    tip: "Peluang usaha ada di mana-mana, yang penting mata bisnis yang tajam!"
+                },
+                {
+                    question: "Rumus dasar menghitung laba adalah?",
+                    answers: [
+                        "Laba = Pendapatan + Biaya",
+                        "Laba = Pendapatan - Biaya",
+                        "Laba = Biaya - Pendapatan",
+                        "Laba = Pendapatan x Biaya"
+                    ],
+                    correct: 1,
+                    tip: "Laba adalah hasil bersih setelah dikurangi semua biaya operasional!"
+                },
+                {
+                    question: "Contoh produk digital adalah?",
+                    answers: [
+                        "Sepatu dan baju",
+                        "Aplikasi mobile, e-book, dan software",
+                        "Makanan dan minuman",
+                        "Furniture dan perabotan"
+                    ],
+                    correct: 1,
+                    tip: "Produk digital adalah masa depan bisnis yang tidak terbatas ruang dan waktu!"
+                },
+                {
+                    question: "Apa keuntungan utama produk digital?",
+                    answers: [
+                        "Bisa dijual berulang tanpa stok fisik",
+                        "Harus dikirim dengan kurir",
+                        "Membutuhkan gudang besar",
+                        "Mudah rusak dan basi"
+                    ],
+                    correct: 0,
+                    tip: "Produk digital bisa dijual 24/7 tanpa khawatir kehabisan stok!"
+                },
+                {
+                    question: "Langkah pertama dalam memulai usaha adalah?",
+                    answers: [
+                        "Langsung beli peralatan mahal",
+                        "Identifikasi peluang dan riset pasar",
+                        "Pinjam uang sebanyak-banyaknya",
+                        "Meniru bisnis orang lain persis"
+                    ],
+                    correct: 1,
+                    tip: "Riset pasar adalah fondasi kesuksesan bisnis yang solid!"
+                },
+                {
+                    question: "Apa yang dimaksud dengan target pasar?",
+                    answers: [
+                        "Semua orang di dunia",
+                        "Kelompok konsumen spesifik yang menjadi sasaran produk",
+                        "Hanya keluarga dan teman",
+                        "Orang kaya saja"
+                    ],
+                    correct: 1,
+                    tip: "Target pasar yang jelas membuat strategi marketing lebih efektif!"
+                },
+                {
+                    question: "Modal awal untuk memulai bisnis digital relatif?",
+                    answers: [
+                        "Sangat mahal",
+                        "Lebih terjangkau dibanding bisnis konvensional",
+                        "Gratis total",
+                        "Sama saja dengan bisnis fisik"
+                    ],
+                    correct: 1,
+                    tip: "Bisnis digital membuka peluang bagi siapa saja untuk menjadi entrepreneur!"
+                },
+                {
+                    question: "Inovasi dalam bisnis penting karena?",
+                    answers: [
+                        "Membuat bisnis tetap relevan dan kompetitif",
+                        "Hanya untuk gaya-gayaan",
+                        "Membuang-buang waktu",
+                        "Tidak ada manfaatnya"
+                    ],
+                    correct: 0,
+                    tip: "Inovasi adalah kunci bertahan di era persaingan yang ketat!"
+                },
+                {
+                    question: "Apa yang dimaksud dengan Business Model Canvas?",
+                    answers: [
+                        "Kanvas untuk melukis",
+                        "Alat untuk merancang model bisnis secara visual",
+                        "Software akuntansi",
+                        "Aplikasi desain grafis"
+                    ],
+                    correct: 1,
+                    tip: "Business Model Canvas membantu entrepreneur merancang bisnis secara sistematis!"
+                },
+                {
+                    question: "Contoh produk kreatif digital yang mudah dibuat siswa SMK?",
+                    answers: [
+                        "Mobil listrik",
+                        "Template desain, video tutorial, atau aplikasi sederhana",
+                        "Pesawat terbang",
+                        "Robot industri"
+                    ],
+                    correct: 1,
+                    tip: "Mulai dari yang sederhana tapi berkualitas, seperti template atau konten digital!"
+                },
+                {
+                    question: "Keunggulan berjualan online dibanding offline?",
+                    answers: [
+                        "Jangkauan lebih luas dan bisa 24/7",
+                        "Lebih sulit dikelola",
+                        "Biaya lebih mahal",
+                        "Tidak ada keuntungannya"
+                    ],
+                    correct: 0,
+                    tip: "Online marketplace membuka peluang unlimited untuk entrepreneur muda!"
+                },
+                {
+                    question: "Apa itu mindset entrepreneur?",
+                    answers: [
+                        "Pola pikir yang fokus pada peluang dan solusi",
+                        "Pola pikir yang selalu mengeluh",
+                        "Pola pikir yang takut risiko",
+                        "Pola pikir yang malas bekerja"
+                    ],
+                    correct: 0,
+                    tip: "Mindset entrepreneur melihat masalah sebagai peluang bisnis!"
+                }
+            ],
+            medium: [
+                {
+                    question: "Jika modal awal Rp 5.000.000 dan keuntungan per bulan Rp 1.500.000, berapa bulan BEP (Break Even Point)?",
+                    answers: [
+                        "2 bulan",
+                        "3 bulan",
+                        "3,3 bulan",
+                        "4 bulan"
+                    ],
+                    correct: 2,
+                    tip: "BEP = Modal Awal ÷ Keuntungan per Bulan. Penting untuk perencanaan keuangan!"
+                },
+                {
+                    question: "Strategi penetapan harga 'skimming' adalah?",
+                    answers: [
+                        "Harga rendah untuk penetrasi pasar",
+                        "Harga tinggi di awal, kemudian diturunkan bertahap",
+                        "Harga sama dengan kompetitor",
+                        "Harga berubah-ubah setiap hari"
+                    ],
+                    correct: 1,
+                    tip: "Price skimming cocok untuk produk inovatif dengan keunggulan unik!"
+                },
+                {
+                    question: "Dalam analisis SWOT, 'T' adalah singkatan dari?",
+                    answers: [
+                        "Target",
+                        "Technology",
+                        "Threats (Ancaman)",
+                        "Time"
+                    ],
+                    correct: 2,
+                    tip: "SWOT analysis membantu entrepreneur memahami posisi bisnis secara komprehensif!"
+                },
+                {
+                    question: "Platform terbaik untuk menjual produk digital di Indonesia adalah?",
+                    answers: [
+                        "Tokopedia, Shopee, dan website sendiri",
+                        "Hanya toko fisik",
+                        "Media sosial saja",
+                        "Dari mulut ke mulut"
+                    ],
+                    correct: 0,
+                    tip: "Multi-channel selling meningkatkan jangkauan dan penjualan produk digital!"
+                },
+                {
+                    question: "Margin keuntungan 30% artinya dari harga jual Rp 100.000, keuntungannya?",
+                    answers: [
+                        "Rp 20.000",
+                        "Rp 30.000",
+                        "Rp 40.000",
+                        "Rp 50.000"
+                    ],
+                    correct: 1,
+                    tip: "Margin = (Harga Jual - Harga Pokok) ÷ Harga Jual x 100%"
+                },
+                {
+                    question: "Keunggulan bisnis model subscription adalah?",
+                    answers: [
+                        "Pendapatan berulang dan dapat diprediksi",
+                        "Hanya untung sekali",
+                        "Sulit dikelola",
+                        "Tidak ada keuntungan jangka panjang"
+                    ],
+                    correct: 0,
+                    tip: "Model subscription menciptakan recurring revenue yang stabil!"
+                },
+                {
+                    question: "Dalam digital marketing, CTR adalah?",
+                    answers: [
+                        "Cost to Revenue",
+                        "Click Through Rate",
+                        "Customer Total Revenue",
+                        "Content Time Rate"
+                    ],
+                    correct: 1,
+                    tip: "CTR mengukur efektivitas iklan digital dalam menarik perhatian!"
+                },
+                {
+                    question: "Bootstrapping dalam startup artinya?",
+                    answers: [
+                        "Memulai bisnis dengan modal sendiri tanpa investor",
+                        "Mencari investor sebanyak-banyaknya",
+                        "Meminjam uang bank",
+                        "Menunggu bantuan pemerintah"
+                    ],
+                    correct: 0,
+                    tip: "Bootstrapping mengajarkan disiplin keuangan dan kreativitas dalam berbisnis!"
+                },
+                {
+                    question: "MVP (Minimum Viable Product) berguna untuk?",
+                    answers: [
+                        "Menguji pasar dengan versi produk paling sederhana",
+                        "Membuat produk yang sempurna",
+                        "Meniru produk kompetitor",
+                        "Menghabiskan modal sebanyak mungkin"
+                    ],
+                    correct: 0,
+                    tip: "MVP membantu validasi ide bisnis dengan risiko dan biaya minimal!"
+                },
+                {
+                    question: "Customer Lifetime Value (CLV) penting karena?",
+                    answers: [
+                        "Menghitung total nilai pelanggan selama hubungan bisnis",
+                        "Hanya untuk statistik",
+                        "Tidak ada manfaatnya",
+                        "Membuat pelanggan bingung"
+                    ],
+                    correct: 0,
+                    tip: "CLV membantu menentukan berapa banyak investasi untuk akuisisi pelanggan!"
+                },
+                {
+                    question: "Dalam membuat produk digital, hal pertama yang harus divalidasi adalah?",
+                    answers: [
+                        "Teknologi yang digunakan",
+                        "Kebutuhan dan masalah target market",
+                        "Harga jual produk",
+                        "Kompetitor yang ada"
+                    ],
+                    correct: 1,
+                    tip: "Problem-solution fit adalah fondasi produk digital yang sukses!"
+                },
+                {
+                    question: "Strategi pricing untuk produk digital pemula sebaiknya?",
+                    answers: [
+                        "Harga setinggi mungkin",
+                        "Gratis selamanya",
+                        "Competitive pricing dengan value proposition jelas",
+                        "Harga berubah setiap hari"
+                    ],
+                    correct: 2,
+                    tip: "Pricing harus mencerminkan value yang diberikan kepada customer!"
+                },
+                {
+                    question: "Metode riset pasar yang efektif untuk siswa SMK?",
+                    answers: [
+                        "Survey online, wawancara, dan observasi media sosial",
+                        "Hanya menebak-nebak",
+                        "Meniru kompetitor",
+                        "Tidak perlu riset"
+                    ],
+                    correct: 0,
+                    tip: "Riset pasar yang baik menghemat waktu dan biaya pengembangan produk!"
+                },
+                {
+                    question: "Indikator kesuksesan produk digital di tahap awal?",
+                    answers: [
+                        "User engagement dan feedback positif",
+                        "Jumlah download saja",
+                        "Kompleksitas fitur",
+                        "Harga yang mahal"
+                    ],
+                    correct: 0,
+                    tip: "Engagement yang tinggi menunjukkan product-market fit yang baik!"
+                }
+            ],
+            hard: [
+                {
+                    question: "Jika CAC (Customer Acquisition Cost) Rp 50.000 dan CLV Rp 300.000, berapa rasio LTV:CAC?",
+                    answers: [
+                        "1:6",
+                        "6:1",
+                        "3:1",
+                        "1:3"
+                    ],
+                    correct: 1,
+                    tip: "Rasio LTV:CAC yang sehat minimal 3:1, idealnya 6:1 atau lebih!"
+                },
+                {
+                    question: "Dalam lean startup methodology, 'pivot' artinya?",
+                    answers: [
+                        "Mengubah strategi berdasarkan pembelajaran dari pasar",
+                        "Menutup bisnis",
+                        "Menambah modal",
+                        "Mengganti tim"
+                    ],
+                    correct: 0,
+                    tip: "Pivot adalah seni mengubah arah tanpa kehilangan visi dan momentum!"
+                },
+                {
+                    question: "Blue Ocean Strategy fokus pada?",
+                    answers: [
+                        "Menciptakan pasar baru tanpa kompetisi langsung",
+                        "Bersaing ketat dengan kompetitor",
+                        "Meniru strategi pesaing",
+                        "Menurunkan harga drastis"
+                    ],
+                    correct: 0,
+                    tip: "Blue Ocean menciptakan value innovation yang membuat kompetisi tidak relevan!"
+                },
+                {
+                    question: "Dalam SaaS business model, churn rate 5% per bulan artinya?",
+                    answers: [
+                        "5% pelanggan berhenti berlangganan setiap bulan",
+                        "5% pelanggan baru setiap bulan",
+                        "5% diskon setiap bulan",
+                        "5% kenaikan harga setiap bulan"
+                    ],
+                    correct: 0,
+                    tip: "Churn rate rendah adalah kunci kesuksesan bisnis subscription!"
+                },
+                {
+                    question: "Freemium model berhasil jika?",
+                    answers: [
+                        "Conversion rate dari free ke paid user optimal",
+                        "Semua user tetap gratis",
+                        "Tidak ada fitur premium",
+                        "Harga premium terlalu mahal"
+                    ],
+                    correct: 0,
+                    tip: "Freemium harus balance antara value gratis dan insentif upgrade!"
+                },
+                {
+                    question: "Product-Market Fit tercapai ketika?",
+                    answers: [
+                        "Produk memenuhi kebutuhan pasar dengan sempurna",
+                        "Produk sudah jadi",
+                        "Harga sudah ditetapkan",
+                        "Tim sudah lengkap"
+                    ],
+                    correct: 0,
+                    tip: "Product-Market Fit adalah holy grail yang harus dicapai setiap startup!"
+                },
+                {
+                    question: "Dalam growth hacking, AARRR framework terdiri dari?",
+                    answers: [
+                        "Acquisition, Activation, Retention, Referral, Revenue",
+                        "Advertising, Analysis, Research, Review, Result",
+                        "Application, Approval, Agreement, Assessment, Award",
+                        "Attention, Awareness, Action, Advocacy, Achievement"
+                    ],
+                    correct: 0,
+                    tip: "AARRR adalah pirate metrics untuk mengukur dan mengoptimalkan growth!"
+                },
+                {
+                    question: "Venture Capital biasanya mengharapkan ROI berapa kali lipat?",
+                    answers: [
+                        "2-3x",
+                        "5-10x",
+                        "10-100x",
+                        "1000x"
+                    ],
+                    correct: 2,
+                    tip: "VC mencari unicorn dengan potensi return yang sangat tinggi!"
+                },
+                {
+                    question: "Dalam platform business model, network effect artinya?",
+                    answers: [
+                        "Nilai platform meningkat seiring bertambahnya user",
+                        "Platform butuh internet",
+                        "User saling kenal",
+                        "Platform gratis"
+                    ],
+                    correct: 0,
+                    tip: "Network effect adalah competitive moat terkuat untuk platform business!"
+                },
+                {
+                    question: "Disruptive innovation biasanya dimulai dari?",
+                    answers: [
+                        "Segmen pasar low-end atau niche yang diabaikan incumbent",
+                        "Pasar premium",
+                        "Meniru produk existing",
+                        "Teknologi termahal"
+                    ],
+                    correct: 0,
+                    tip: "Disruption starts small but eventually transforms entire industries!"
+                },
+                {
+                    question: "Dalam ecosystem startup, peran accelerator adalah?",
+                    answers: [
+                        "Memberikan mentoring, network, dan seed funding",
+                        "Hanya memberikan uang",
+                        "Mengambil alih perusahaan",
+                        "Tidak ada peran khusus"
+                    ],
+                    correct: 0,
+                    tip: "Accelerator membantu startup scale faster dengan guidance dan resources!"
+                },
+                {
+                    question: "Konsep 'crossing the chasm' dalam teknologi startup merujuk pada?",
+                    answers: [
+                        "Transisi dari early adopters ke mainstream market",
+                        "Pindah kantor",
+                        "Mengganti teknologi",
+                        "Merger dengan perusahaan lain"
+                    ],
+                    correct: 0,
+                    tip: "Crossing the chasm adalah tantangan terbesar untuk tech startup!"
+                },
+                {
+                    question: "Dalam digital product development, A/B testing berguna untuk?",
+                    answers: [
+                        "Membandingkan performa dua versi untuk optimasi",
+                        "Testing bug software",
+                        "Menguji kecepatan internet",
+                        "Membandingkan harga kompetitor"
+                    ],
+                    correct: 0,
+                    tip: "A/B testing membantu membuat keputusan berbasis data, bukan asumsi!"
+                }
+            ]
+        };
+
+        // Business Tips
+        const businessTips = [
+            "💡 Ide bisnis terbaik lahir dari masalah yang Anda alami sendiri!",
+            "📊 Data adalah kompas bisnis - selalu analisis sebelum bertindak!",
+            "🚀 Mulai kecil, bermimpi besar, eksekusi konsisten!",
+            "💰 Cash flow adalah nyawa bisnis - jaga selalu!",
+            "🎯 Customer first, profit will follow!",
+            "⚡ Kecepatan eksekusi mengalahkan kesempurnaan!",
+            "🔄 Gagal cepat, belajar cepat, pivot cepat!",
+            "🌟 Inovasi adalah membuat hidup customer lebih mudah!",
+            "📱 Era digital = peluang unlimited untuk entrepreneur!",
+            "🏆 Persistence beats resistance - jangan pernah menyerah!"
+        ];
+
+        // Data handler for persistence
+        const dataHandler = {
+            onDataChanged(data) {
+                updateLeaderboard(data);
+            }
+        };
+
+        // Initialize SDKs
+        async function initializeSDKs() {
+            if (window.dataSdk) {
+                const result = await window.dataSdk.init(dataHandler);
+                if (!result.isOk) {
+                    console.error("Failed to initialize data SDK");
+                }
+            }
+
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        // Update text content
+                        document.getElementById('gameTitle').textContent = 'Ular Tangga Entrepreneur';
+                        document.getElementById('teacherName').textContent = `Guru: ${config.teacher_name || defaultConfig.teacher_name}`;
+                        document.getElementById('schoolName').textContent = config.school_name || defaultConfig.school_name;
+                        document.getElementById('subjectName').textContent = `${config.subject_name || defaultConfig.subject_name} - ${config.class_name || defaultConfig.class_name}`;
+                        document.getElementById('className').textContent = config.class_name || defaultConfig.class_name;
+                        
+                        // Apply colors
+                        const primaryColor = config.primary_color || defaultConfig.primary_color;
+                        const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+                        const accentColor = config.accent_color || defaultConfig.accent_color;
+                        
+                        // Update background gradient
+                        document.body.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 25%, #ffd23f 50%, #06ffa5 75%, #4ecdc4 100%)`;
+                        
+                        // Update accent colors
+                        document.querySelectorAll('.header').forEach(el => {
+                            el.style.borderBottomColor = accentColor;
+                        });
+                        
+                        document.querySelectorAll('.game-board, .scoreboard, .leaderboard, .question-content').forEach(el => {
+                            el.style.borderColor = accentColor;
+                        });
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [
+                            {
+                                get: () => config.primary_color || defaultConfig.primary_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ primary_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.secondary_color || defaultConfig.secondary_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ secondary_color: value });
+                                    }
+                                }
+                            },
+                            {
+                                get: () => config.accent_color || defaultConfig.accent_color,
+                                set: (value) => {
+                                    if (window.elementSdk) {
+                                        window.elementSdk.setConfig({ accent_color: value });
+                                    }
+                                }
+                            }
+                        ],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["teacher_name", config.teacher_name || defaultConfig.teacher_name],
+                        ["school_name", config.school_name || defaultConfig.school_name],
+                        ["subject_name", config.subject_name || defaultConfig.subject_name],
+                        ["class_name", config.class_name || defaultConfig.class_name]
+                    ])
+                });
+            }
+        }
+
+        // Select Level
+        function selectLevel(level) {
+            gameState.currentLevel = level;
+            
+            // Enhanced UI feedback
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.style.transform = 'scale(1)';
+                btn.style.boxShadow = 'none';
+                btn.style.filter = 'brightness(1)';
+            });
+            
+            event.target.style.transform = 'scale(1.2) rotate(5deg)';
+            event.target.style.boxShadow = '0 0 50px rgba(255, 255, 255, 0.8)';
+            event.target.style.filter = 'brightness(1.3)';
+            
+            // Create selection particles
+            createParticleEffect(event.target, '#ffd23f');
+            
+            playSound('click');
+            showToast(`🎯 Level ${level.toUpperCase()} dipilih! Siap jadi entrepreneur!`, 'info');
+        }
+
+        // Start Game
+        function startGame() {
+            const nameInput = document.getElementById('playerName');
+            if (!nameInput.value.trim()) {
+                showToast('⚠️ Masukkan nama entrepreneur Anda terlebih dahulu!', 'error');
+                nameInput.style.animation = 'incorrectShake 0.8s ease-out';
+                return;
+            }
+            
+            if (!gameState.currentLevel) {
+                showToast('⚠️ Pilih level entrepreneur terlebih dahulu!', 'error');
+                return;
+            }
+            
+            gameState.playerName = nameInput.value.trim();
+            gameState.isGameActive = true;
+            gameState.startTime = Date.now();
+            gameState.playerPosition = 1;
+            gameState.score = 0;
+            gameState.correctAnswers = 0;
+            gameState.totalQuestions = 0;
+            
+            // Smooth transition
+            document.getElementById('startScreen').style.animation = 'fadeInScale 0.8s ease-out reverse';
+            setTimeout(() => {
+                document.getElementById('startScreen').style.display = 'none';
+                document.getElementById('gameBoard').style.display = 'grid';
+                document.getElementById('diceArea').style.display = 'block';
+                document.getElementById('scoreboard').style.display = 'block';
+            }, 800);
+            
+            createBoard();
+            startTimer();
+            updateUI();
+            
+            playSound('start');
+            showToast(`🚀 Selamat datang Entrepreneur ${gameState.playerName}! Mari naik ke puncak kesuksesan!`, 'success');
+        }
+
+        // Create Game Board
+        function createBoard() {
+            const board = document.getElementById('gameBoard');
+            board.innerHTML = '';
+            
+            for (let i = 20; i >= 1; i--) {
+                const cell = document.createElement('div');
+                cell.className = 'board-cell';
+                cell.id = `cell-${i}`;
+                
+                // Determine row for zigzag pattern (4 rows, 5 columns)
+                const row = Math.floor((20 - i) / 5);
+                const col = (20 - i) % 5;
+                const actualNumber = row % 2 === 0 ? (row * 5 + col + 1) : ((row + 1) * 5 - col);
+                
+                cell.textContent = actualNumber;
+                
+                // Add special cells
+                if (boardConfig.ladders[actualNumber]) {
+                    cell.classList.add('ladder');
+                    cell.innerHTML = `${actualNumber}<br>🪜➚${boardConfig.ladders[actualNumber]}`;
+                } else if (boardConfig.snakes[actualNumber]) {
+                    cell.classList.add('snake');
+                    cell.innerHTML = `${actualNumber}<br>🐍➘${boardConfig.snakes[actualNumber]}`;
+                } else if (actualNumber === 20) {
+                    cell.classList.add('finish');
+                    cell.innerHTML = `${actualNumber}<br>🏆FINISH`;
+                } else {
+                    // All regular cells are question cells
+                    cell.classList.add('question');
+                    cell.innerHTML = `${actualNumber}<br>❓`;
+                }
+                
+                // Add animation delay
+                cell.style.animationDelay = `${(20 - actualNumber) * 0.05}s`;
+                
+                board.appendChild(cell);
+            }
+            
+            // Add player piece
+            updatePlayerPosition();
+        }
+
+        // Update Player Position
+        function updatePlayerPosition() {
+            // Remove existing player pieces
+            document.querySelectorAll('.player-piece').forEach(piece => piece.remove());
+            
+            // Add player piece to current position
+            const cell = document.getElementById(`cell-${gameState.playerPosition}`);
+            if (cell) {
+                const playerPiece = document.createElement('div');
+                playerPiece.className = 'player-piece';
+                playerPiece.textContent = '👨‍💼';
+                cell.appendChild(playerPiece);
+            }
+        }
+
+        // Roll Dice
+        function rollDice() {
+            if (gameState.isRolling || !gameState.isGameActive) return;
+            
+            gameState.isRolling = true;
+            const dice = document.getElementById('dice');
+            const rollBtn = document.getElementById('rollBtn');
+            
+            dice.classList.add('rolling');
+            rollBtn.disabled = true;
+            
+            // Animate dice roll
+            let rollCount = 0;
+            const rollInterval = setInterval(() => {
+                dice.textContent = Math.floor(Math.random() * 6) + 1;
+                rollCount++;
+                
+                if (rollCount >= 10) {
+                    clearInterval(rollInterval);
+                    gameState.diceValue = Math.floor(Math.random() * 6) + 1;
+                    dice.textContent = gameState.diceValue;
+                    dice.classList.remove('rolling');
+                    
+                    setTimeout(() => {
+                        movePlayer();
+                    }, 500);
+                }
+            }, 100);
+            
+            playSound('click');
+        }
+
+        // Move Player
+        function movePlayer() {
+            const oldPosition = gameState.playerPosition;
+            let newPosition = oldPosition + gameState.diceValue;
+            
+            // Check if exceeds board
+            if (newPosition > 20) {
+                newPosition = 20 - (newPosition - 20);
+            }
+            
+            gameState.playerPosition = newPosition;
+            updatePlayerPosition();
+            updateUI();
+            
+            showToast(`🎲 Dadu: ${gameState.diceValue} | Posisi: ${newPosition}`, 'info');
+            
+            // Always show question for every move
+            setTimeout(() => {
+                showQuestionForMove();
+            }, 1000);
+        }
+
+        // Show Question for Every Move
+        function showQuestionForMove() {
+            const position = gameState.playerPosition;
+            
+            if (position === 20) {
+                // Finish line - still ask question before completing
+                showQuestion('finish', null);
+            } else if (boardConfig.ladders[position]) {
+                // Ladder - ask question
+                showQuestion('ladder', boardConfig.ladders[position]);
+            } else if (boardConfig.snakes[position]) {
+                // Snake - ask question
+                showQuestion('snake', boardConfig.snakes[position]);
+            } else {
+                // Regular move - ask question
+                showQuestion('move', null);
+            }
+        }
+
+        // Check Special Cells (kept for compatibility)
+        function checkSpecialCells() {
+            showQuestionForMove();
+        }
+
+        // Show Question
+        function showQuestion(type, targetPosition) {
+            const questions = questionsDB[gameState.currentLevel];
+            const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
+            
+            gameState.totalQuestions++;
+            gameState.waitingForQuestion = true;
+            
+            // Set title based on question type
+            let questionTitle = '';
+            switch(type) {
+                case 'ladder':
+                    questionTitle = '🪜 Naik Tangga Kesuksesan!';
+                    break;
+                case 'snake':
+                    questionTitle = '🐍 Turun Ular Kegagalan!';
+                    break;
+                case 'finish':
+                    questionTitle = '🏆 Tantangan Final Entrepreneur!';
+                    break;
+                case 'move':
+                default:
+                    questionTitle = '❓ Tantangan Entrepreneur!';
+                    break;
+            }
+            
+            document.getElementById('questionTitle').textContent = questionTitle;
+            document.getElementById('questionText').textContent = randomQuestion.question;
+            
+            const answersContainer = document.getElementById('questionAnswers');
+            answersContainer.innerHTML = '';
+            
+            randomQuestion.answers.forEach((answer, index) => {
+                const button = document.createElement('button');
+                button.className = 'answer-btn';
+                button.textContent = answer;
+                button.style.animationDelay = `${index * 0.1}s`;
+                button.onclick = () => selectAnswer(index, randomQuestion.correct, type, targetPosition, randomQuestion.tip);
+                answersContainer.appendChild(button);
+            });
+            
+            document.getElementById('questionModal').style.display = 'flex';
+        }
+
+        // Select Answer
+        function selectAnswer(selectedIndex, correctIndex, type, targetPosition, tip) {
+            const buttons = document.querySelectorAll('.answer-btn');
+            const isCorrect = selectedIndex === correctIndex;
+            
+            // Disable all buttons
+            buttons.forEach(btn => btn.onclick = null);
+            gameState.waitingForQuestion = false;
+            
+            if (isCorrect) {
+                buttons[selectedIndex].classList.add('correct');
+                gameState.correctAnswers++;
+                
+                // Calculate score based on level and type
+                const baseScore = gameState.currentLevel === 'easy' ? 100 : 
+                                gameState.currentLevel === 'medium' ? 200 : 300;
+                let typeBonus = 0;
+                switch(type) {
+                    case 'ladder': typeBonus = 100; break;
+                    case 'finish': typeBonus = 200; break;
+                    case 'snake': typeBonus = 50; break;
+                    case 'move': typeBonus = 25; break;
+                }
+                const questionScore = baseScore + typeBonus;
+                
+                gameState.score += questionScore;
+                
+                createParticleEffect(buttons[selectedIndex], '#2ecc71');
+                playSound('correct');
+                showToast(`✅ Benar! +${questionScore} poin`, 'success');
+                
+                if (type === 'ladder') {
+                    // Move up the ladder
+                    setTimeout(() => {
+                        gameState.playerPosition = targetPosition;
+                        updatePlayerPosition();
+                        updateUI();
+                        showToast(`🪜 Naik tangga ke posisi ${targetPosition}!`, 'success');
+                        showBusinessTip(tip);
+                    }, 1500);
+                } else if (type === 'snake') {
+                    // Stay in current position (avoid snake)
+                    showToast(`🛡️ Berhasil menghindari ular!`, 'success');
+                    showBusinessTip(tip);
+                } else if (type === 'finish') {
+                    // Complete game after correct answer
+                    showBusinessTip(tip);
+                } else {
+                    // Regular move - continue
+                    showBusinessTip(tip);
+                }
+                
+            } else {
+                buttons[selectedIndex].classList.add('incorrect');
+                buttons[correctIndex].classList.add('correct');
+                
+                createParticleEffect(buttons[selectedIndex], '#e74c3c');
+                playSound('incorrect');
+                showToast(`❌ Salah! Jawaban benar: ${buttons[correctIndex].textContent}`, 'error');
+                
+                if (type === 'snake') {
+                    // Move down the snake
+                    setTimeout(() => {
+                        gameState.playerPosition = targetPosition;
+                        updatePlayerPosition();
+                        updateUI();
+                        showToast(`🐍 Turun ular ke posisi ${targetPosition}!`, 'error');
+                    }, 1500);
+                } else if (type === 'ladder') {
+                    // Stay in current position (don't get ladder bonus)
+                    showToast(`❌ Gagal naik tangga, tetap di posisi ${gameState.playerPosition}!`, 'error');
+                }
+                // For regular moves and finish, just continue
+            }
+            
+            updateUI();
+            
+            // Close modal and continue game
+            setTimeout(() => {
+                document.getElementById('questionModal').style.display = 'none';
+                
+                // Check if reached finish
+                if (gameState.playerPosition === 20) {
+                    completeGame();
+                } else {
+                    gameState.isRolling = false;
+                    document.getElementById('rollBtn').disabled = false;
+                }
+            }, 3000);
+        }
+
+        // Update UI
+        function updateUI() {
+            document.getElementById('currentPosition').textContent = gameState.playerPosition;
+            document.getElementById('currentScore').textContent = gameState.score;
+            document.getElementById('totalScore').textContent = gameState.score;
+            document.getElementById('correctAnswers').textContent = gameState.correctAnswers;
+            
+            // Update business level based on score
+            const businessLevel = getBusinessLevel(gameState.score);
+            document.getElementById('businessLevel').textContent = businessLevel;
+        }
+
+        // Get Business Level
+        function getBusinessLevel(score) {
+            if (score >= 2000) return 'CEO';
+            if (score >= 1500) return 'Direktur';
+            if (score >= 1000) return 'Manager';
+            if (score >= 500) return 'Supervisor';
+            if (score >= 200) return 'Staff Senior';
+            return 'Trainee';
+        }
+
+        // Start Timer
+        function startTimer() {
+            gameState.timer = setInterval(() => {
+                if (gameState.isGameActive) {
+                    const elapsed = Math.floor((Date.now() - gameState.startTime) / 1000);
+                    const minutes = Math.floor(elapsed / 60);
+                    const seconds = elapsed % 60;
+                    const timeDisplay = document.getElementById('timeDisplay');
+                    
+                    timeDisplay.textContent = minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+                }
+            }, 1000);
+        }
+
+        // Complete Game
+        async function completeGame() {
+            gameState.isGameActive = false;
+            clearInterval(gameState.timer);
+            
+            const completionTime = Math.floor((Date.now() - gameState.startTime) / 1000);
+            const accuracy = gameState.totalQuestions > 0 ? 
+                Math.round((gameState.correctAnswers / gameState.totalQuestions) * 100) : 100;
+            
+            // Calculate final score with bonuses
+            const completionBonus = 1000;
+            const speedBonus = completionTime < 300 ? 500 : completionTime < 600 ? 300 : 100;
+            const accuracyBonus = accuracy >= 90 ? 500 : accuracy >= 80 ? 300 : accuracy >= 70 ? 200 : 0;
+            const finalScore = gameState.score + completionBonus + speedBonus + accuracyBonus;
+            
+            // Save to database
+            if (window.dataSdk) {
+                showToast('💾 Menyimpan skor entrepreneur...', 'info');
+                const result = await window.dataSdk.create({
+                    player_name: gameState.playerName,
+                    level: gameState.currentLevel,
+                    score: finalScore,
+                    completion_time: completionTime,
+                    correct_answers: gameState.correctAnswers,
+                    total_questions: gameState.totalQuestions,
+                    final_position: gameState.playerPosition,
+                    completed_at: new Date().toISOString()
+                });
+                
+                if (!result.isOk) {
+                    showToast('⚠️ Gagal menyimpan skor', 'error');
+                }
+            }
+            
+            // Show completion screen
+            const performanceMessage = getPerformanceMessage(accuracy, gameState.playerPosition);
+            const businessTitle = getBusinessTitle(accuracy, gameState.currentLevel);
+            
+            document.getElementById('finalScoreDisplay').innerHTML = `
+                <h3 style="color: #2c3e50;">🏆 ${businessTitle}</h3>
+                <h4 style="color: #f39c12; margin: 10px 0;">${gameState.playerName}</h4>
+                <div style="font-size: 28px; color: #e74c3c; margin: 15px 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+                    Skor Akhir: ${finalScore} poin
+                </div>
+                <div style="font-size: 16px; color: #7f8c8d; margin: 10px 0;">
+                    Level: ${gameState.currentLevel.toUpperCase()} | 
+                    Posisi Akhir: ${gameState.playerPosition}/20 | 
+                    Akurasi: ${accuracy}%
+                </div>
+                <div style="font-size: 16px; color: #7f8c8d; margin: 10px 0;">
+                    Waktu: ${Math.floor(completionTime / 60)}m ${completionTime % 60}s | 
+                    Benar: ${gameState.correctAnswers}/${gameState.totalQuestions}
+                </div>
+                <div style="font-size: 14px; color: #95a5a6; margin-top: 15px;">
+                    Bonus: Completion +${completionBonus}, Speed +${speedBonus}, Accuracy +${accuracyBonus}
+                </div>
+            `;
+            
+            document.getElementById('performanceMessage').textContent = performanceMessage;
+            document.getElementById('gameOverScreen').style.display = 'flex';
+            
+            playSound('complete');
+            
+            // Celebration effect
+            setTimeout(() => {
+                createCelebrationEffect();
+            }, 500);
+        }
+
+        // Get Performance Message
+        function getPerformanceMessage(accuracy, position) {
+            if (position === 20) return "🌟 ENTREPRENEUR MASTER! Anda mencapai puncak kesuksesan!";
+            if (position >= 18) return "🏆 CEO LEVEL! Hampir mencapai puncak bisnis!";
+            if (position >= 15) return "👍 MANAGER LEVEL! Skill bisnis yang solid!";
+            if (position >= 12) return "📚 SUPERVISOR LEVEL! Terus kembangkan jiwa entrepreneur!";
+            if (position >= 8) return "💪 STAFF LEVEL! Jangan menyerah, terus belajar bisnis!";
+            return "🎯 TRAINEE LEVEL! Ulangi lagi untuk menguasai dasar entrepreneur!";
+        }
+
+        // Get Business Title
+        function getBusinessTitle(accuracy, level) {
+            const levelTitles = {
+                easy: ['Trainee Bisnis', 'Staff Bisnis', 'Supervisor Bisnis', 'Manager Bisnis', 'CEO Bisnis'],
+                medium: ['Entrepreneur Pemula', 'Entrepreneur Muda', 'Entrepreneur Sukses', 'Entrepreneur Master', 'Business Tycoon'],
+                hard: ['Startup Founder', 'Business Leader', 'Industry Expert', 'Business Mogul', 'Billionaire Entrepreneur']
+            };
+            
+            const rankIndex = accuracy >= 95 ? 4 : accuracy >= 85 ? 3 : accuracy >= 75 ? 2 : accuracy >= 65 ? 1 : 0;
+            return levelTitles[level][rankIndex];
+        }
+
+        // Show Business Tip
+        function showBusinessTip(tip) {
+            const tipBubble = document.getElementById('tipBubble');
+            tipBubble.textContent = tip;
+            tipBubble.style.display = 'block';
+            
+            // Add typing effect
+            const originalText = tip;
+            tipBubble.textContent = '';
+            let i = 0;
+            const typeInterval = setInterval(() => {
+                tipBubble.textContent += originalText[i];
+                i++;
+                if (i >= originalText.length) {
+                    clearInterval(typeInterval);
+                }
+            }, 50);
+            
+            setTimeout(() => {
+                tipBubble.style.display = 'none';
+            }, 4000);
+        }
+
+        // Show Tip (when clicking entrepreneur character)
+        function showTip() {
+            const randomTip = businessTips[Math.floor(Math.random() * businessTips.length)];
+            showBusinessTip(randomTip);
+            playSound('click');
+        }
+
+        // Restart Game
+        function restartGame() {
+            gameState = {
+                playerName: '',
+                currentLevel: 'easy',
+                playerPosition: 1,
+                score: 0,
+                correctAnswers: 0,
+                totalQuestions: 0,
+                startTime: null,
+                timer: null,
+                isGameActive: false,
+                diceValue: 1,
+                isRolling: false,
+                boardSize: 100
+            };
+            
+            document.getElementById('gameOverScreen').style.display = 'none';
+            document.getElementById('startScreen').style.display = 'flex';
+            document.getElementById('gameBoard').style.display = 'none';
+            document.getElementById('diceArea').style.display = 'none';
+            document.getElementById('scoreboard').style.display = 'none';
+            document.getElementById('leaderboard').style.display = 'none';
+            document.getElementById('playerName').value = '';
+            
+            // Reset level selection
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.style.transform = 'scale(1)';
+                btn.style.boxShadow = 'none';
+                btn.style.filter = 'brightness(1)';
+            });
+            
+            if (gameState.timer) {
+                clearInterval(gameState.timer);
+            }
+        }
+
+        // Show Leaderboard
+        function showLeaderboard() {
+            document.getElementById('gameOverScreen').style.display = 'none';
+            document.getElementById('leaderboard').style.display = 'block';
+        }
+
+        // Update Leaderboard
+        function updateLeaderboard(data) {
+            const sortedData = data.sort((a, b) => b.score - a.score).slice(0, 10);
+            const leaderboardList = document.getElementById('leaderboardList');
+            
+            if (sortedData.length > 0) {
+                const html = sortedData.map((entry, index) => `
+                    <div class="leaderboard-item" style="animation-delay: ${index * 0.1}s; background: linear-gradient(145deg, ${index === 0 ? '#f1c40f' : index === 1 ? '#95a5a6' : index === 2 ? '#e67e22' : '#ecf0f1'}, ${index === 0 ? '#f39c12' : index === 1 ? '#7f8c8d' : index === 2 ? '#d35400' : '#bdc3c7'}); padding: 15px; margin: 10px 0; border-radius: 15px; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="rank-badge" style="font-size: 18px;">
+                                ${index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : index + 1}
+                            </div>
+                            <div>
+                                <div style="font-weight: bold; font-size: 18px; color: ${index < 3 ? '#2c3e50' : '#2c3e50'};">${entry.player_name}</div>
+                                <div style="font-size: 14px; opacity: 0.8; color: ${index < 3 ? '#2c3e50' : '#7f8c8d'};">
+                                    ${entry.level.toUpperCase()} | Posisi: ${entry.final_position}/20 | ${Math.floor(entry.completion_time / 60)}m ${entry.completion_time % 60}s
+                                </div>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: bold; font-size: 20px; color: ${index < 3 ? '#2c3e50' : '#f39c12'};">
+                                ${entry.score} poin
+                            </div>
+                            <div style="font-size: 12px; opacity: 0.8; color: ${index < 3 ? '#2c3e50' : '#7f8c8d'};">
+                                ${entry.correct_answers}/${entry.total_questions} benar
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                leaderboardList.innerHTML = html;
+            }
+        }
+
+        // Create Particle Effect
+        function createParticleEffect(element, color) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.background = color;
+                
+                const angle = (i / 8) * Math.PI * 2;
+                const distance = 60 + Math.random() * 40;
+                particle.style.setProperty('--dx', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--dy', Math.sin(angle) * distance + 'px');
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 3000);
+            }
+        }
+
+        // Create Celebration Effect
+        function createCelebrationEffect() {
+            const celebrationEmojis = ['🎉', '🏆', '💼', '💰', '📊', '🚀', '🌟', '💫'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.style.position = 'fixed';
+                    emoji.style.left = Math.random() * window.innerWidth + 'px';
+                    emoji.style.top = '-50px';
+                    emoji.style.fontSize = '30px';
+                    emoji.style.pointerEvents = 'none';
+                    emoji.style.zIndex = '1001';
+                    emoji.textContent = celebrationEmojis[Math.floor(Math.random() * celebrationEmojis.length)];
+                    emoji.style.animation = 'particleFlyGlow 4s ease-out forwards';
+                    emoji.style.setProperty('--dx', (Math.random() - 0.5) * 200 + 'px');
+                    emoji.style.setProperty('--dy', window.innerHeight + 100 + 'px');
+                    
+                    document.body.appendChild(emoji);
+                    setTimeout(() => emoji.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        // Enhanced Sound Effects (Visual Feedback)
+        function playSound(type) {
+            const body = document.body;
+            
+            switch(type) {
+                case 'click':
+                    body.style.filter = 'brightness(1.1) saturate(1.2)';
+                    setTimeout(() => body.style.filter = 'brightness(1) saturate(1)', 150);
+                    break;
+                case 'correct':
+                    body.style.filter = 'hue-rotate(120deg) brightness(1.2)';
+                    setTimeout(() => body.style.filter = 'hue-rotate(0deg) brightness(1)', 300);
+                    break;
+                case 'incorrect':
+                    body.style.filter = 'hue-rotate(-60deg) contrast(1.3)';
+                    setTimeout(() => body.style.filter = 'hue-rotate(0deg) contrast(1)', 300);
+                    break;
+                case 'start':
+                    body.style.filter = 'saturate(1.5) brightness(1.1)';
+                    setTimeout(() => body.style.filter = 'saturate(1) brightness(1)', 400);
+                    break;
+                case 'complete':
+                    body.style.filter = 'brightness(1.3) saturate(1.4) hue-rotate(30deg)';
+                    setTimeout(() => body.style.filter = 'brightness(1) saturate(1) hue-rotate(0deg)', 600);
+                    break;
+            }
+        }
+
+        // Show Toast Messages
+        function showToast(message, type) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideInRightGlow 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Initialize game when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeSDKs();
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a06cd7c377d3db1',t:'MTc2MzQ2MTkzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
